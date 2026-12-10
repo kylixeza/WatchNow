@@ -1,15 +1,10 @@
 package id.my.kylix.watchnow.base
 
-import androidx.compose.ui.util.fastMap
 import arrow.core.Either
-import id.my.kylix.watchnow.model.BaseResponse
+import id.my.kylix.watchnow.data.sources.network.response.BaseResponse
 import id.my.kylix.watchnow.util.Success
 import io.ktor.client.statement.HttpResponse
 import io.ktor.client.statement.bodyAsText
-import kotlinx.coroutines.Deferred
-import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.async
-import kotlinx.coroutines.awaitAll
 import kotlinx.coroutines.coroutineScope
 import kotlinx.serialization.DeserializationStrategy
 import kotlinx.serialization.json.Json
