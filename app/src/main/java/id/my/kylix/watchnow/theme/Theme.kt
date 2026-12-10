@@ -1,6 +1,5 @@
-package id.my.kylix.watchnow.ui.theme
+package id.my.kylix.watchnow.theme
 
-import android.app.Activity
 import android.os.Build
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.material3.MaterialTheme

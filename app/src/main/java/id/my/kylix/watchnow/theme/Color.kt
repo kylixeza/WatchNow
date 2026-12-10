@@ -1,4 +1,4 @@
-package id.my.kylix.watchnow.ui.theme
+package id.my.kylix.watchnow.theme
 
 import androidx.compose.ui.graphics.Color
 
