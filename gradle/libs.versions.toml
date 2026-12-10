@@ -10,8 +10,8 @@ kotlin = "2.2.10"
 composeBom = "2026.02.01"
 
 koinBom = "4.0.0"
-retrofit = "2.11.0"
-okhttp = "4.12.0"
+arrow = "2.3.0.1"
+ktor = "3.0.3"
 kotlinxSerialization = "1.7.3"
 navigationCompose = "2.8.5"
 lifecycle = "2.8.7"
@@ -51,13 +51,19 @@ koin-android = { group = "io.insert-koin", name = "koin-android" }
 koin-androidx-compose = { group = "io.insert-koin", name = "koin-androidx-compose" }
 koin-androidx-compose-navigation = { group = "io.insert-koin", name = "koin-androidx-compose-navigation" }
 
-# Networking & Serialization
-retrofit = { group = "com.squareup.retrofit2", name = "retrofit", version.ref = "retrofit" }
-retrofit-converter-kotlinx-serialization = { group = "com.squareup.retrofit2", name = "converter-kotlinx-serialization", version.ref = "retrofit" }
-okhttp = { group = "com.squareup.okhttp3", name = "okhttp", version.ref = "okhttp" }
-okhttp-logging = { group = "com.squareup.okhttp3", name = "logging-interceptor", version.ref = "okhttp" }
+# Arrow
+arrow-core = { group = "io.arrow-kt", name = "arrow-core", version.ref = "arrow" }
+
+# Networking (Ktor Android + Kotlinx Serialization)
+ktor-client-core = { group = "io.ktor", name = "ktor-client-core", version.ref = "ktor" }
+ktor-client-android = { group = "io.ktor", name = "ktor-client-android", version.ref = "ktor" }
+ktor-client-content-negotiation = { group = "io.ktor", name = "ktor-client-content-negotiation", version.ref = "ktor" }
+ktor-serialization-kotlinx-json = { group = "io.ktor", name = "ktor-serialization-kotlinx-json", version.ref = "ktor" }
+ktor-client-logging = { group = "io.ktor", name = "ktor-client-logging", version.ref = "ktor" }
 kotlinx-serialization-json = { group = "org.jetbrains.kotlinx", name = "kotlinx-serialization-json", version.ref = "kotlinxSerialization" }
 
+# Opsional untuk unit test layer API (masukkan ke bundle unit-testing jika dipakai)
+ktor-client-mock = { group = "io.ktor", name = "ktor-client-mock", version.ref = "ktor" }
 # Image Loading
 coil-compose = { group = "io.coil-kt", name = "coil-compose", version.ref = "coil" }
 
@@ -89,10 +95,11 @@ koin = [
     "koin-androidx-compose-navigation",
 ]
 networking = [
-    "retrofit",
-    "retrofit-converter-kotlinx-serialization",
-    "okhttp",
-    "okhttp-logging",
+    "ktor-client-core",
+    "ktor-client-android",
+    "ktor-client-content-negotiation",
+    "ktor-serialization-kotlinx-json",
+    "ktor-client-logging",
     "kotlinx-serialization-json",
 ]
 paging = [
@@ -105,4 +112,5 @@ media = [
 ]
 unit-testing = [
     "mockk",
+    "ktor-client-mock"
 ]

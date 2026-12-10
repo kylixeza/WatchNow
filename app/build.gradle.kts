@@ -70,6 +70,8 @@ dependencies {
     implementation(platform(libs.koin.bom))
     implementation(libs.bundles.koin)
 
+    implementation(libs.arrow.core)
+
     implementation(libs.bundles.networking)
     implementation(libs.bundles.media)
 
