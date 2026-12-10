@@ -4,10 +4,10 @@ import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
 
 @Serializable
-data class ReviewItemResponse(
+data class ReviewResponse(
     @SerialName("id") val id: String?,
     @SerialName("author") val author: String?,
-    @SerialName("author_details") val authorDetails: AuthorDetailsResponse?,
+    @SerialName("author_details") val authorDetails: AuthorResponse?,
     @SerialName("content") val content: String?,
     @SerialName("created_at") val createdAt: String?,
 )
