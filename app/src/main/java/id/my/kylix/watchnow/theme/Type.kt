@@ -17,6 +17,7 @@ val InterFontFamily = FontFamily(
 
 val Typography = Typography(
     headlineMedium = TextStyle(
+        color = WarmPaper,
         fontFamily = InterFontFamily,
         fontWeight = FontWeight.Bold,
         fontSize = 24.sp,
@@ -24,6 +25,7 @@ val Typography = Typography(
         letterSpacing = (-0.5).sp,
     ),
     headlineSmall = TextStyle(
+        color = WarmPaper,
         fontFamily = InterFontFamily,
         fontWeight = FontWeight.SemiBold,
         fontSize = 22.sp,
@@ -31,6 +33,7 @@ val Typography = Typography(
         letterSpacing = (-0.3).sp,
     ),
     titleMedium = TextStyle(
+        color = WarmPaper,
         fontFamily = InterFontFamily,
         fontWeight = FontWeight.SemiBold,
         fontSize = 15.sp,
@@ -38,6 +41,7 @@ val Typography = Typography(
         letterSpacing = 0.sp,
     ),
     titleSmall = TextStyle(
+        color = WarmPaper,
         fontFamily = InterFontFamily,
         fontWeight = FontWeight.SemiBold,
         fontSize = 14.sp,
@@ -45,6 +49,7 @@ val Typography = Typography(
         letterSpacing = 0.sp,
     ),
     bodyMedium = TextStyle(
+        color = WarmPaper,
         fontFamily = InterFontFamily,
         fontWeight = FontWeight.Normal,
         fontSize = 14.sp,
@@ -52,6 +57,7 @@ val Typography = Typography(
         letterSpacing = 0.1.sp,
     ),
     bodySmall = TextStyle(
+        color = WarmPaper,
         fontFamily = InterFontFamily,
         fontWeight = FontWeight.Normal,
         fontSize = 12.sp,
@@ -59,6 +65,7 @@ val Typography = Typography(
         letterSpacing = 0.2.sp,
     ),
     labelMedium = TextStyle(
+        color = WarmPaper,
         fontFamily = InterFontFamily,
         fontWeight = FontWeight.SemiBold,
         fontSize = 12.sp,
@@ -66,6 +73,7 @@ val Typography = Typography(
         letterSpacing = 0.2.sp,
     ),
     labelSmall = TextStyle(
+        color = WarmPaper,
         fontFamily = InterFontFamily,
         fontWeight = FontWeight.SemiBold,
         fontSize = 11.sp,

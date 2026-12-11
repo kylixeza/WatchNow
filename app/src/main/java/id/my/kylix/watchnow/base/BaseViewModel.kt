@@ -35,10 +35,6 @@ open class BaseViewModel: ViewModel() {
             _uiState.update {
                 it.copy(isLoading = false, isError = true, errorMessage = message)
             }
-            delay(100.milliseconds)
-            _uiState.update {
-                it.copy(isError = false, errorMessage = "")
-            }
         }
     }
 

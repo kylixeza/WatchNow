@@ -28,8 +28,8 @@ fun BaseScreenContent(
     snackbarHost: @Composable () -> Unit = { },
     floatingActionButton: @Composable () -> Unit = {},
     floatingActionButtonPosition: FabPosition = FabPosition.End,
-    contentColor: Color = White,
-    containerColor: Color = White,
+    contentColor: Color = Obsidian,
+    containerColor: Color = Obsidian,
     contentWindowInsets: WindowInsets = ScaffoldDefaults.contentWindowInsets,
     uiState: BaseUIState? = null,
     content: @Composable (PaddingValues) -> Unit
