@@ -22,17 +22,17 @@ class MovieRepositoryImpl(
 ): MovieRepository {
 
     override suspend fun fetchGenres(): Either<Success<List<Genre>>, Error> {
-        return object : BasePaginationNetworkRequest<List<Genre>, GenreListResponse>() {
+        return object : BaseNetworkRequest<List<Genre>, GenreListResponse>() {
             override suspend fun createCall(): HttpResponse {
                 return movieService.fetchGenres()
             }
 
-            override fun deserialize(responseJson: String): DeserializationStrategy<BaseResponse<GenreListResponse>> {
-                return BaseResponse.serializer(GenreListResponse.serializer())
+            override fun deserialize(responseJson: String): DeserializationStrategy<GenreListResponse> {
+                return GenreListResponse.serializer()
             }
 
             override suspend fun GenreListResponse.mapResponse(): List<Genre> {
-                return this.genres?.fastMap { it.toGenre() } ?: emptyList()
+                return this.genres?.fastMap { it.toGenre() }.orEmpty()
             }
         }.run()
     }
