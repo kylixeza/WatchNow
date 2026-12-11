@@ -20,6 +20,8 @@ paging = "3.3.5"
 youtubePlayer = "12.1.1"
 
 mockk = "1.13.13"
+kotlinxCoroutines = "1.11.0"
+turbine = "1.2.1"
 
 [libraries]
 androidx-core-ktx = { group = "androidx.core", name = "core-ktx", version.ref = "coreKtx" }
@@ -76,6 +78,8 @@ youtube-player = { group = "com.pierfrancescosoffritti.androidyoutubeplayer", na
 
 # Unit Testing
 mockk = { group = "io.mockk", name = "mockk", version.ref = "mockk" }
+kotlinx-coroutines-test = { group = "org.jetbrains.kotlinx", name = "kotlinx-coroutines-test", version.ref = "kotlinxCoroutines" }
+turbine = { group = "app.cash.turbine", name = "turbine", version.ref = "turbine" }
 
 [plugins]
 android-application = { id = "com.android.application", version.ref = "agp" }
@@ -112,5 +116,7 @@ media = [
 ]
 unit-testing = [
     "mockk",
-    "ktor-client-mock"
+    "ktor-client-mock",
+    "kotlinx-coroutines-test",
+    "turbine",
 ]
