@@ -2,9 +2,12 @@ package id.my.kylix.watchnow.data.repositories
 
 import androidx.compose.ui.util.fastMap
 import arrow.core.Either
+import id.my.kylix.watchnow.base.BaseNetworkRequest
 import id.my.kylix.watchnow.base.BasePaginationNetworkRequest
 import id.my.kylix.watchnow.data.sources.network.response.BaseResponse
 import id.my.kylix.watchnow.data.sources.network.response.GenreListResponse
+import id.my.kylix.watchnow.data.sources.network.response.MovieResponse
+import id.my.kylix.watchnow.data.sources.network.response.ReviewResponse
 import id.my.kylix.watchnow.data.sources.network.services.MovieService
 import id.my.kylix.watchnow.model.Genre
 import id.my.kylix.watchnow.model.Movie
@@ -12,6 +15,7 @@ import id.my.kylix.watchnow.model.Review
 import id.my.kylix.watchnow.util.Success
 import io.ktor.client.statement.HttpResponse
 import kotlinx.serialization.DeserializationStrategy
+import kotlinx.serialization.builtins.ListSerializer
 
 class MovieRepositoryImpl(
     private val movieService: MovieService
@@ -37,18 +41,56 @@ class MovieRepositoryImpl(
         genreId: Int,
         page: Int
     ): Either<Success<List<Movie>>, Error> {
-        TODO("Not yet implemented")
+        return object : BasePaginationNetworkRequest<List<Movie>, List<MovieResponse>>() {
+            override suspend fun createCall(): HttpResponse {
+                return movieService.fetchMoviesByGenre(genreId, page)
+            }
+
+            override fun deserialize(responseJson: String): DeserializationStrategy<BaseResponse<List<MovieResponse>>> {
+                return BaseResponse.serializer(ListSerializer(MovieResponse.serializer()))
+            }
+
+            override suspend fun List<MovieResponse>.mapResponse(): List<Movie> {
+                return fastMap { it.toMovie() }
+            }
+
+        }.run()
     }
 
     override suspend fun fetchMovieDetail(movieId: Int): Either<Success<Movie>, Error> {
-        TODO("Not yet implemented")
+        return object : BaseNetworkRequest<Movie, MovieResponse>() {
+            override suspend fun createCall(): HttpResponse {
+                return movieService.fetchMovieDetail(movieId)
+            }
+
+            override fun deserialize(responseJson: String): DeserializationStrategy<MovieResponse> {
+                return MovieResponse.serializer()
+            }
+
+            override suspend fun MovieResponse.mapResponse(): Movie {
+                return this.toMovie()
+            }
+        }.run()
     }
 
     override suspend fun fetchMovieReviews(
         movieId: Int,
         page: Int
     ): Either<Success<List<Review>>, Error> {
-        TODO("Not yet implemented")
+        return object : BasePaginationNetworkRequest<List<Review>, List<ReviewResponse>>() {
+            override suspend fun createCall(): HttpResponse {
+                return movieService.fetchMovieReviews(movieId, page)
+            }
+
+            override fun deserialize(responseJson: String): DeserializationStrategy<BaseResponse<List<ReviewResponse>>> {
+                return BaseResponse.serializer(ListSerializer(ReviewResponse.serializer()))
+            }
+
+            override suspend fun List<ReviewResponse>.mapResponse(): List<Review> {
+                return fastMap { it.toReview() }
+            }
+
+        }.run()
     }
 
 }
