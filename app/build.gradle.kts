@@ -77,9 +77,7 @@ dependencies {
     implementation(libs.bundles.networking)
     implementation(libs.bundles.media)
 
-    // Opsional: hapus baris ini jika pakai pagination manual di ViewModel
-    implementation(libs.bundles.paging)
-
     // Unit Testing
+    testImplementation(platform(libs.koin.bom))
     testImplementation(libs.bundles.unit.testing)
 }
