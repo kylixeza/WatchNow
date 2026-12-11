@@ -68,6 +68,7 @@ dependencies {
     debugImplementation(libs.androidx.compose.ui.tooling)
 
     implementation(libs.bundles.compose.extras)
+    implementation(libs.bundles.navigation3)
 
     implementation(platform(libs.koin.bom))
     implementation(libs.bundles.koin)
