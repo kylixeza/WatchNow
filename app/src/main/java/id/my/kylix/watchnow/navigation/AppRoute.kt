@@ -13,4 +13,9 @@ sealed interface AppRoute : NavKey {
         val genreId: Int,
         val genreName: String,
     ) : AppRoute
+
+    @Serializable
+    data class Detail(
+        val movieId: Int,
+    ) : AppRoute
 }

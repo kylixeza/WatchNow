@@ -34,17 +34,8 @@ import id.my.kylix.watchnow.theme.CinemaAmber
 import id.my.kylix.watchnow.theme.Hairline
 import id.my.kylix.watchnow.theme.MutedSlate
 import id.my.kylix.watchnow.util.TmdbImageUrl
-import java.util.Locale
-
-private fun formatRating(voteAverage: Double?): String? {
-    if (voteAverage == null || !voteAverage.isFinite() || voteAverage <= 0.0) return null
-    return String.format(Locale.US, "%.1f", voteAverage)
-}
-
-private fun formatReleaseYear(releaseDate: String?): String? {
-    val candidate = releaseDate?.trim()?.takeIf { it.length >= 4 }?.take(4) ?: return null
-    return candidate.takeIf { it.all(Char::isDigit) }
-}
+import id.my.kylix.watchnow.util.formatRating
+import id.my.kylix.watchnow.util.formatReleaseYear
 
 @Composable
 fun ItemMovie(

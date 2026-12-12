@@ -17,7 +17,7 @@ nav3Core = "1.2.2"
 lifecycle = "2.11.1"
 coil = "2.7.0"
 paging = "3.3.5"
-youtubePlayer = "12.1.1"
+youtubePlayer = "13.1.0"
 
 mockk = "1.13.13"
 kotlinxCoroutines = "1.11.0"

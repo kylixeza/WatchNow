@@ -6,6 +6,7 @@ import androidx.lifecycle.viewmodel.navigation3.rememberViewModelStoreNavEntryDe
 import androidx.navigation3.runtime.entryProvider
 import androidx.navigation3.runtime.rememberSaveableStateHolderNavEntryDecorator
 import androidx.navigation3.ui.NavDisplay
+import id.my.kylix.watchnow.ui.detail.DetailScreen
 import id.my.kylix.watchnow.ui.home.HomeScreen
 import id.my.kylix.watchnow.ui.movies.MoviesScreen
 
@@ -39,6 +40,15 @@ fun WatchNowNavDisplay(
                 MoviesScreen(
                     genreId = route.genreId,
                     genreName = route.genreName,
+                    onBackClick = { navigator.goBack() },
+                    onMovieClick = { movieId ->
+                        navigator.navigate(AppRoute.Detail(movieId = movieId))
+                    },
+                )
+            }
+            entry<AppRoute.Detail> { route ->
+                DetailScreen(
+                    movieId = route.movieId,
                     onBackClick = { navigator.goBack() },
                 )
             }
