@@ -36,6 +36,7 @@ abstract class BasePaginationNetworkRequest<ResultType : Any, ResponseType> {
     val json = Json {
         ignoreUnknownKeys = true
         encodeDefaults = true
+        explicitNulls = false
     }
 
     protected open val startingPage: Int = STARTING_PAGE_INDEX
