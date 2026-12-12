@@ -76,6 +76,7 @@ dependencies {
     implementation(libs.arrow.core)
 
     implementation(libs.bundles.networking)
+    implementation(libs.bundles.paging)
     implementation(libs.bundles.media)
 
     // Unit Testing
