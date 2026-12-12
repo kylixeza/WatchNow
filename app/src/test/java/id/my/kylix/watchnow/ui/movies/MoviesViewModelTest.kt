@@ -6,6 +6,7 @@ import androidx.paging.PagingDataEvent
 import androidx.paging.PagingDataPresenter
 import id.my.kylix.watchnow.data.repositories.MovieRepository
 import id.my.kylix.watchnow.model.Movie
+import id.my.kylix.watchnow.ui.MovieDummyFixtures
 import io.mockk.MockKAnnotations
 import io.mockk.coEvery
 import io.mockk.coVerify
@@ -49,22 +50,6 @@ class MoviesViewModelTest {
         Dispatchers.resetMain()
     }
 
-    private fun dummyMovieObj(id: Int, title: String) = Movie(
-        id = id,
-        title = title,
-        overview = null,
-        posterPath = null,
-        backdropPath = null,
-        releaseDate = null,
-        voteAverage = null,
-        voteCount = null,
-        tagline = null,
-        runtime = null,
-        status = null,
-        genres = null,
-        videos = null,
-    )
-
     private suspend fun collectPagingItems(pagingData: PagingData<Movie>): List<Movie> {
         val presenter = object : PagingDataPresenter<Movie>(mainContext = testDispatcher) {
             override suspend fun presentPagingDataEvent(event: PagingDataEvent<Movie>) = Unit
@@ -78,8 +63,8 @@ class MoviesViewModelTest {
         runTest(testDispatcher) {
             val genreId = 28
             val expectedMovies = listOf(
-                dummyMovieObj(id = 1, title = "Inception"),
-                dummyMovieObj(id = 2, title = "The Dark Knight"),
+                MovieDummyFixtures.movie(),
+                MovieDummyFixtures.movie(id = 102, title = "The Dark Knight"),
             )
             coEvery { movieRepository.fetchMoviesByGenre(genreId) } returns flowOf(
                 PagingData.from(
@@ -133,7 +118,7 @@ class MoviesViewModelTest {
             assertFalse(errorUiState.isSuccess)
             assertFalse(errorUiState.isLoading)
 
-            val recoveredMovies = listOf(dummyMovieObj(id = 42, title = "Arrival"))
+            val recoveredMovies = listOf(MovieDummyFixtures.movie(id = 42, title = "Arrival"))
             coEvery { movieRepository.fetchMoviesByGenre(genreId) } returns flowOf(
                 PagingData.from(
                     recoveredMovies
