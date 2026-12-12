@@ -19,11 +19,11 @@ import id.my.kylix.watchnow.theme.CinemaAmber
 fun ItemGenre(
     modifier: Modifier = Modifier,
     item: Genre,
-    onClick: (Int) -> Unit = {}
+    onClick: (Genre) -> Unit = {}
 ) {
     Card(
         modifier = modifier.fillMaxWidth(),
-        onClick = { onClick(item.id ?: 0) }
+        onClick = { onClick(item) }
     ) {
         Row(
             modifier = modifier.fillMaxWidth()

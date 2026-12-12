@@ -3,7 +3,6 @@ package id.my.kylix.watchnow.ui.home
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.grid.GridCells
@@ -19,6 +18,7 @@ import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.LifecycleEventEffect
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import id.my.kylix.watchnow.base.BaseScreenContent
+import id.my.kylix.watchnow.model.Genre
 import id.my.kylix.watchnow.theme.MutedSlate
 import id.my.kylix.watchnow.ui.home.components.ItemGenre
 import org.koin.androidx.compose.koinViewModel
@@ -27,7 +27,7 @@ import org.koin.androidx.compose.koinViewModel
 fun HomeScreen(
     modifier: Modifier = Modifier,
     viewModel: HomeViewModel = koinViewModel(),
-    onGenreClick: (Int) -> Unit = {},
+    onGenreClick: (Genre) -> Unit = {},
 ) {
 
     val state by viewModel.state.collectAsStateWithLifecycle()

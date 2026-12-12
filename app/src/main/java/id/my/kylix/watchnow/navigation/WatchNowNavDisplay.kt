@@ -7,6 +7,7 @@ import androidx.navigation3.runtime.entryProvider
 import androidx.navigation3.runtime.rememberSaveableStateHolderNavEntryDecorator
 import androidx.navigation3.ui.NavDisplay
 import id.my.kylix.watchnow.ui.home.HomeScreen
+import id.my.kylix.watchnow.ui.movies.MoviesScreen
 
 @Composable
 fun WatchNowNavDisplay(
@@ -23,7 +24,23 @@ fun WatchNowNavDisplay(
         ),
         entryProvider = entryProvider {
             entry<AppRoute.Home> {
-                HomeScreen()
+                HomeScreen(
+                    onGenreClick = { genre ->
+                        navigator.navigate(
+                            AppRoute.Movies(
+                                genreId = genre.id ?: 0,
+                                genreName = genre.name.orEmpty(),
+                            ),
+                        )
+                    },
+                )
+            }
+            entry<AppRoute.Movies> { route ->
+                MoviesScreen(
+                    genreId = route.genreId,
+                    genreName = route.genreName,
+                    onBackClick = { navigator.goBack() },
+                )
             }
         },
     )

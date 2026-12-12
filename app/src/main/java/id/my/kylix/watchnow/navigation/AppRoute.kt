@@ -7,4 +7,10 @@ import kotlinx.serialization.Serializable
 sealed interface AppRoute : NavKey {
     @Serializable
     data object Home : AppRoute
+
+    @Serializable
+    data class Movies(
+        val genreId: Int,
+        val genreName: String,
+    ) : AppRoute
 }

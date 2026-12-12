@@ -40,8 +40,7 @@ class MovieRepositoryImpl(
     }
 
     override suspend fun fetchMoviesByGenre(
-        genreId: Int,
-        page: Int
+        genreId: Int
     ): Flow<PagingData<Movie>> {
         return object : BasePaginationNetworkRequest<Movie, MovieResponse>() {
             override suspend fun createCall(page: Int): HttpResponse {
