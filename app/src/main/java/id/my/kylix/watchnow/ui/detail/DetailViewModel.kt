@@ -20,8 +20,6 @@ class DetailViewModel(
     private val _state = MutableStateFlow(DetailState())
     val state = _state.asStateFlow()
 
-    private var loadedDetailMovieId: Int? = null
-    private var loadedReviewsMovieId: Int? = null
 
     fun fetchMovieDetail(movieId: Int) {
         _state.update { it.copy(isDetailLoading = true, detailError = null) }
@@ -29,7 +27,6 @@ class DetailViewModel(
             movieRepository.fetchMovieDetail(movieId)
                 .fold(
                     ifLeft = { response ->
-                        loadedDetailMovieId = movieId
                         _state.update {
                             it.copy(
                                 movie = response.data,
@@ -57,7 +54,7 @@ class DetailViewModel(
         movieId: Int,
         forceRefresh: Boolean = false,
     ) {
-        if (!forceRefresh && loadedReviewsMovieId == movieId && _state.value.reviewsError == null) {
+        if (!forceRefresh && _state.value.reviewsError == null) {
             return
         }
         onResetUIState()
@@ -66,7 +63,6 @@ class DetailViewModel(
             try {
                 val reviews = movieRepository.fetchMovieReviews(movieId)
                     .cachedIn(viewModelScope)
-                loadedReviewsMovieId = movieId
                 _state.update {
                     it.copy(
                         reviews = reviews,
