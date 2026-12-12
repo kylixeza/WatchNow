@@ -1,5 +1,9 @@
 package id.my.kylix.watchnow.data.repositories
 
+import androidx.paging.LoadState
+import androidx.paging.PagingData
+import androidx.paging.testing.ErrorRecovery
+import androidx.paging.testing.asSnapshot
 import app.cash.turbine.test
 import arrow.core.Either
 import id.my.kylix.watchnow.data.repositories.response.MovieTestFixtures
@@ -19,9 +23,11 @@ import io.ktor.http.HttpStatusCode
 import io.ktor.http.headersOf
 import io.mockk.coEvery
 import io.mockk.mockk
+import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.flow
 import kotlinx.coroutines.test.runTest
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertNotNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
 import java.io.IOException
@@ -71,7 +77,20 @@ class MovieRepositoryImplTest {
         }
     }
 
-    // region fetchGenres
+    private suspend fun <T : Any> assertPagingError(
+        expectedMessage: String,
+        call: suspend () -> Flow<PagingData<T>>,
+    ) {
+        var refreshError: Throwable? = null
+        call().asSnapshot(
+            onError = { loadStates ->
+                refreshError = (loadStates.refresh as? LoadState.Error)?.error
+                ErrorRecovery.RETURN_CURRENT_SNAPSHOT
+            },
+        )
+        assertNotNull("Expected LoadState.Error to be emitted", refreshError)
+        assertEquals(expectedMessage, refreshError?.message)
+    }
 
     @Test
     fun `fetchGenres returns mapped genres on success`() = runTest {
@@ -104,10 +123,6 @@ class MovieRepositoryImplTest {
         assertError("No internet connection. Please check your network.", repository::fetchGenres)
     }
 
-    // endregion
-
-    // region fetchMoviesByGenre
-
     @Test
     fun `fetchMoviesByGenre returns mapped movies on success`() = runTest {
         val expected = listOf(
@@ -138,7 +153,8 @@ class MovieRepositoryImplTest {
         )
 
         withMockRepository(MovieTestFixtures.moviesByGenreSuccessJson) { repository ->
-            assertSuccess(expected) { repository.fetchMoviesByGenre(genreId = 28, page = 2) }
+            val items = repository.fetchMoviesByGenre(genreId = 28, page = 2).asSnapshot()
+            assertEquals(expected, items)
         }
     }
 
@@ -148,7 +164,7 @@ class MovieRepositoryImplTest {
             responseBody = MovieTestFixtures.serverErrorJson,
             statusCode = HttpStatusCode.InternalServerError,
         ) { repository ->
-            assertError("Server is currently unavailable. Please try again.") {
+            assertPagingError("Server is currently unavailable. Please try again.") {
                 repository.fetchMoviesByGenre(genreId = 28, page = 1)
             }
         }
@@ -157,15 +173,11 @@ class MovieRepositoryImplTest {
     @Test
     fun `fetchMoviesByGenre returns parse error on malformed JSON`() = runTest {
         withMockRepository(MovieTestFixtures.MALFORMED_JSON) { repository ->
-            assertError("Failed to parse server response.") {
+            assertPagingError("Failed to parse server response.") {
                 repository.fetchMoviesByGenre(genreId = 28, page = 1)
             }
         }
     }
-
-    // endregion
-
-    // region fetchMovieDetail
 
     @Test
     fun `fetchMovieDetail returns mapped movie on success`() = runTest {
@@ -222,10 +234,6 @@ class MovieRepositoryImplTest {
         }
     }
 
-    // endregion
-
-    // region fetchMovieReviews
-
     @Test
     fun `fetchMovieReviews returns mapped reviews on success`() = runTest {
         val expected = listOf(
@@ -268,6 +276,4 @@ class MovieRepositoryImplTest {
             }
         }
     }
-
-    // endregion
 }

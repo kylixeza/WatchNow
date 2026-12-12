@@ -1,6 +1,7 @@
 package id.my.kylix.watchnow.data.repositories
 
 import androidx.compose.ui.util.fastMap
+import androidx.paging.PagingData
 import arrow.core.Either
 import id.my.kylix.watchnow.base.BaseNetworkRequest
 import id.my.kylix.watchnow.base.BasePaginationNetworkRequest
@@ -14,6 +15,7 @@ import id.my.kylix.watchnow.model.Movie
 import id.my.kylix.watchnow.model.Review
 import id.my.kylix.watchnow.util.Success
 import io.ktor.client.statement.HttpResponse
+import kotlinx.coroutines.flow.Flow
 import kotlinx.serialization.DeserializationStrategy
 import kotlinx.serialization.builtins.ListSerializer
 
@@ -40,9 +42,9 @@ class MovieRepositoryImpl(
     override suspend fun fetchMoviesByGenre(
         genreId: Int,
         page: Int
-    ): Either<Success<List<Movie>>, Error> {
-        return object : BasePaginationNetworkRequest<List<Movie>, List<MovieResponse>>() {
-            override suspend fun createCall(): HttpResponse {
+    ): Flow<PagingData<Movie>> {
+        return object : BasePaginationNetworkRequest<Movie, MovieResponse>() {
+            override suspend fun createCall(page: Int): HttpResponse {
                 return movieService.fetchMoviesByGenre(genreId, page)
             }
 
@@ -50,11 +52,11 @@ class MovieRepositoryImpl(
                 return BaseResponse.serializer(ListSerializer(MovieResponse.serializer()))
             }
 
-            override suspend fun List<MovieResponse>.mapResponse(): List<Movie> {
-                return fastMap { it.toMovie() }
+            override suspend fun MovieResponse.mapResponse(): Movie {
+                return toMovie()
             }
 
-        }.run()
+        }.asPagingFlow()
     }
 
     override suspend fun fetchMovieDetail(movieId: Int): Either<Success<Movie>, Error> {
@@ -77,8 +79,8 @@ class MovieRepositoryImpl(
         movieId: Int,
         page: Int
     ): Either<Success<List<Review>>, Error> {
-        return object : BasePaginationNetworkRequest<List<Review>, List<ReviewResponse>>() {
-            override suspend fun createCall(): HttpResponse {
+        return object : BasePaginationNetworkRequest<Review, ReviewResponse>() {
+            override suspend fun createCall(page: Int): HttpResponse {
                 return movieService.fetchMovieReviews(movieId, page)
             }
 
@@ -86,11 +88,10 @@ class MovieRepositoryImpl(
                 return BaseResponse.serializer(ListSerializer(ReviewResponse.serializer()))
             }
 
-            override suspend fun List<ReviewResponse>.mapResponse(): List<Review> {
-                return fastMap { it.toReview() }
+            override suspend fun ReviewResponse.mapResponse(): Review {
+                return toReview()
             }
 
-        }.run()
+        }.run(page).mapLeft { Success(it.data?.items) }
     }
-
 }

@@ -4,21 +4,17 @@ internal object MovieTestFixtures {
 
     val genresSuccessJson = """
         {
-            "page": 1,
-            "total_pages": 1,
-            "results": {
-                "genres": [
-                    { "id": 28, "name": "Action" },
-                    { "id": 12, "name": "Adventure" }
-                ]
-            }
+            "genres": [
+                { "id": 28, "name": "Action" },
+                { "id": 12, "name": "Adventure" }
+            ]
         }
     """.trimIndent()
 
     val moviesByGenreSuccessJson = """
         {
-            "page": 2,
-            "total_pages": 10,
+            "page": 1,
+            "total_pages": 1,
             "results": [
                 {
                     "id": 101,
