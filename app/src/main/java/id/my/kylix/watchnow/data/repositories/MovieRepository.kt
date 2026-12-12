@@ -12,5 +12,5 @@ interface MovieRepository {
     suspend fun fetchGenres(): Either<Success<List<Genre>>, Error>
     suspend fun fetchMoviesByGenre(genreId: Int): Flow<PagingData<Movie>>
     suspend fun fetchMovieDetail(movieId: Int): Either<Success<Movie>, Error>
-    suspend fun fetchMovieReviews(movieId: Int, page: Int): Either<Success<List<Review>>, Error>
+    suspend fun fetchMovieReviews(movieId: Int): Flow<PagingData<Review>>
 }

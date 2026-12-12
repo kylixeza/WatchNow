@@ -218,7 +218,7 @@ class MovieRepositoryImplTest {
             statusCode = HttpStatusCode.NotFound,
         ) { repository ->
             assertError("The resource you requested could not be found.") {
-                repository.fetchMovieDetail(movieId = 999999)
+                repository.fetchMovieDetail(movieId = 550)
             }
         }
     }
@@ -252,7 +252,8 @@ class MovieRepositoryImplTest {
         )
 
         withMockRepository(MovieTestFixtures.movieReviewsSuccessJson) { repository ->
-            assertSuccess(expected) { repository.fetchMovieReviews(movieId = 550, page = 3) }
+            val items = repository.fetchMovieReviews(movieId = 550).asSnapshot()
+            assertEquals(expected, items)
         }
     }
 
@@ -262,8 +263,8 @@ class MovieRepositoryImplTest {
             responseBody = MovieTestFixtures.serverErrorJson,
             statusCode = HttpStatusCode.InternalServerError,
         ) { repository ->
-            assertError("Server is currently unavailable. Please try again.") {
-                repository.fetchMovieReviews(movieId = 550, page = 1)
+            assertPagingError("Server is currently unavailable. Please try again.") {
+                repository.fetchMovieReviews(movieId = 550)
             }
         }
     }
@@ -271,8 +272,8 @@ class MovieRepositoryImplTest {
     @Test
     fun `fetchMovieReviews returns parse error on malformed JSON`() = runTest {
         withMockRepository(MovieTestFixtures.MALFORMED_JSON) { repository ->
-            assertError("Failed to parse server response.") {
-                repository.fetchMovieReviews(movieId = 550, page = 1)
+            assertPagingError("Failed to parse server response.") {
+                repository.fetchMovieReviews(movieId = 550)
             }
         }
     }

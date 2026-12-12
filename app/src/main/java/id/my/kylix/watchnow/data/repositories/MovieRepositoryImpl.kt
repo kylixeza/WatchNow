@@ -75,9 +75,8 @@ class MovieRepositoryImpl(
     }
 
     override suspend fun fetchMovieReviews(
-        movieId: Int,
-        page: Int
-    ): Either<Success<List<Review>>, Error> {
+        movieId: Int
+    ): Flow<PagingData<Review>> {
         return object : BasePaginationNetworkRequest<Review, ReviewResponse>() {
             override suspend fun createCall(page: Int): HttpResponse {
                 return movieService.fetchMovieReviews(movieId, page)
@@ -91,6 +90,6 @@ class MovieRepositoryImpl(
                 return toReview()
             }
 
-        }.run(page).mapLeft { Success(it.data?.items) }
+        }.asPagingFlow()
     }
 }
