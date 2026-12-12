@@ -58,8 +58,8 @@ abstract class BasePaginationNetworkRequest<ResultType : Any, ResponseType> {
                         return@coroutineScope Either.Left(
                             Success(
                                 PaginatedResult(
-                                    page = responsePage,
-                                    totalPages = totalPages,
+                                    page = responsePage ?: 0,
+                                    totalPages = totalPages ?: 0,
                                     items = emptyList(),
                                 ),
                             ),
@@ -71,8 +71,8 @@ abstract class BasePaginationNetworkRequest<ResultType : Any, ResponseType> {
                     Either.Left(
                         Success(
                             PaginatedResult(
-                                page = responsePage,
-                                totalPages = totalPages,
+                                page = responsePage ?: 0,
+                                totalPages = totalPages ?: 0,
                                 items = domainData,
                             ),
                         ),

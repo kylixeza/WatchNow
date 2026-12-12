@@ -22,6 +22,7 @@ abstract class BaseNetworkRequest<ResultType, ResponseType> {
     private val json = Json {
         ignoreUnknownKeys = true
         encodeDefaults = true
+        explicitNulls = false
     }
 
     suspend fun run(): Either<Success<ResultType>, Error> = coroutineScope {
